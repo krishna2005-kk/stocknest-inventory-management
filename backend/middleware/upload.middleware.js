@@ -1,4 +1,5 @@
 const path = require("path");
+const crypto = require("crypto");
 const multer = require("multer");
 
 // Set storage engine
@@ -7,7 +8,7 @@ const storage = multer.diskStorage({
         cb(null, "./uploads");
     },
     filename: function (req, file, cb) {
-        cb(null, Date.now() + "-" + file.originalname);
+        cb(null, `${crypto.randomUUID()}${path.extname(file.originalname).toLowerCase()}`);
     },
 });
 
@@ -18,8 +19,10 @@ const upload = multer({
 
     fileFilter: (req, file, cb) => {
         const fileType = /jpeg|jpg|png/;
-        const mimetype = fileType.test(file.mimetype);
-        const extname = fileType.test(path.extname(file.originalname).toLowerCase());
+        const ext = path.extname(file.originalname).toLowerCase();
+        const expectedMime = { ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png" }[ext];
+        const mimetype = expectedMime === file.mimetype;
+        const extname = Boolean(expectedMime);
 
         if (mimetype && extname) {
             return cb(null, true);

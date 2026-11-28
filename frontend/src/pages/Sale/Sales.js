@@ -68,7 +68,7 @@ const SalesBill = () => {
                     rate: item.rate,
                     GSTPercentage: item.GSTPercentage,
                     GSTAmount: item.GSTAmount,
-                    amount: item.totalAmount,
+                    amount: item.amount ?? (item.totalAmount - item.GSTAmount),
                     _id: item._id,
                 };
             });

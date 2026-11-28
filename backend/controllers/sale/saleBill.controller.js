@@ -3,6 +3,7 @@ const DB = require("../../models");
 const { USER_TYPE: { ADMIN }, TRASANCTION_TYPE } = require("../../json/enum.json");
 const messages = require("../../json/message.json")
 const { aggregateQuantities, canFulfillSale } = require("../../helpers/inventory.helper");
+const { calculateBill } = require("../../helpers/billing.helper");
 
 module.exports = {
     /* Get Sale Bill API */
@@ -56,6 +57,7 @@ module.exports = {
         try {
             const { customerId, saleBillItems } = req.body;
             const userId = req.user.id;
+            const { items: normalizedItems, ...billTotals } = calculateBill(saleBillItems, req.body.isGSTBill);
             if (!(await DB.customer.findOne({ _id: customerId, userId }))) return response.NOT_FOUND({ res, message: messages.CUSTOMER_NOT_FOUND });
 
             let insufficientStockProducts = [];
@@ -79,10 +81,10 @@ module.exports = {
                 return response.BAD_REQUEST({ res, message: `Stock is not enough for the following products: ${insufficientStockProducts.map(p => `${p.productName} (Available: ${p.availableStock})`).join(", ")}`, data: insufficientStockProducts });
             }
             // Create Purchase Bill
-            const saleBill = await DB.sale.create({ ...req.body, userId });
+            const saleBill = await DB.sale.create({ userId, customerId, billNo: req.body.billNo.trim(), billDate: req.body.billDate, isGSTBill: req.body.isGSTBill, remarks: req.body.remarks || "", ...billTotals });
 
             // Create Purchase Items
-            const saleItems = saleBillItems.map(item => ({
+            const saleItems = normalizedItems.map(item => ({
                 userId,
                 productId: item.productId,
                 saleBillId: saleBill._id,
@@ -92,13 +94,15 @@ module.exports = {
                 rate: item.rate,
                 GSTPercentage: item.GSTPercentage,
                 GSTAmount: item.GSTAmount,
+                amount: item.amount,
                 totalAmount: item.totalAmount,
             }));
             await DB.saleItem.insertMany(saleItems);
 
             // Update stock in product model
             for (const update of productUpdates) {
-                await DB.product.findOneAndUpdate({ _id: update.productId, userId }, { $inc: { stock: -update.qty } }, { new: true });
+                const changed = await DB.product.findOneAndUpdate({ _id: update.productId, userId, stock: { $gte: update.qty } }, { $inc: { stock: -update.qty } }, { new: true });
+                if (!changed) throw new Error("Stock changed during sale; retry with the latest inventory");
             }
 
             // Create transaction reports
@@ -130,6 +134,7 @@ module.exports = {
             const { saleBillItems } = req.body;
             const userId = req.user.id;
             const saleBillId = req.params.id;
+            const { items: normalizedItems, ...billTotals } = calculateBill(saleBillItems, req.body.isGSTBill);
 
             // Check if sale bill exists
             const existingSaleBill = await DB.sale.findOne({ _id: saleBillId, userId });
@@ -167,10 +172,10 @@ module.exports = {
             await DB.saleItem.deleteMany({ saleBillId, userId });
 
             // Update Sale Bill
-            await DB.sale.findOneAndUpdate({ _id: saleBillId, userId }, { ...req.body, customerId }, { new: true });
+            await DB.sale.findOneAndUpdate({ _id: saleBillId, userId }, { billNo: req.body.billNo.trim(), billDate: req.body.billDate, isGSTBill: req.body.isGSTBill, remarks: req.body.remarks || "", customerId, ...billTotals }, { new: true });
 
             // Create new sale items
-            const newSaleItems = saleBillItems.map(item => ({
+            const newSaleItems = normalizedItems.map(item => ({
                 userId,
                 productId: item.productId,
                 saleBillId,
@@ -196,10 +201,10 @@ module.exports = {
                     billNo: req.body.billNo,
                     billDate: req.body.billDate,
                     customerId,
-                    amount: req.body.totalAmount,
-                    GSTPercentage: req.body.GSTPercentage,
-                    GSTAmount: req.body.GSTAmount,
-                    taxableAmount: req.body.finalAmount,
+                    amount: billTotals.totalAmount,
+                    GSTPercentage: billTotals.GSTPercentage,
+                    GSTAmount: billTotals.GSTAmount,
+                    taxableAmount: billTotals.finalAmount,
                 }, { new: true });
             }
 

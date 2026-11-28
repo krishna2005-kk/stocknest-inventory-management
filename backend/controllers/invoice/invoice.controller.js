@@ -44,9 +44,11 @@ module.exports = {
                 await browser.close();
             }
 
-            return res.status(200).json({
-                message: "PDF Generated Successfully",
-                viewLink: `http://localhost:${process.env.PORT || 5000}/invoice/${fileName}`,
+            res.setHeader("Content-Type", "application/pdf");
+            res.setHeader("Content-Disposition", `inline; filename="invoice-${String(saleBill.billNo).replace(/[^a-zA-Z0-9_-]/g, "_")}.pdf"`);
+            return res.sendFile(filePath, (sendError) => {
+                if (fs.existsSync(filePath)) fs.unlink(filePath, () => {});
+                if (sendError && !res.headersSent) response.INTERNAL_SERVER_ERROR({ res });
             });
         } catch (error) {
             if (filePath && fs.existsSync(filePath)) fs.unlinkSync(filePath);

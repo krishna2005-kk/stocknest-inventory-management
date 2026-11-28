@@ -3,6 +3,7 @@ const DB = require("../../models");
 const { USER_TYPE: { ADMIN }, TRASANCTION_TYPE } = require("../../json/enum.json");
 const messages = require("../../json/message.json")
 const { aggregateQuantities, canReversePurchase } = require("../../helpers/inventory.helper");
+const { calculateBill } = require("../../helpers/billing.helper");
 
 module.exports = {
     /* Get Purchase Bill API */
@@ -55,6 +56,7 @@ module.exports = {
 
             let { vendorId, purchaseBillItems } = req.body
             const userId = req.user.id;
+            const { items: normalizedItems, ...billTotals } = calculateBill(purchaseBillItems, req.body.isGSTBill);
             if (!(await DB.vendor.findOne({ _id: vendorId, userId }))) return response.NOT_FOUND({ res, message: messages.VENDOR_NOT_FOUND })
 
             // Check all products existence
@@ -69,10 +71,10 @@ module.exports = {
             }
 
             // Create Purchase Bill
-            const purchaseBill = await DB.purchase.create({ ...req.body, userId });
+            const purchaseBill = await DB.purchase.create({ userId, vendorId, billNo: req.body.billNo.trim(), billDate: req.body.billDate, isGSTBill: req.body.isGSTBill, remarks: req.body.remarks || "", ...billTotals });
 
             // Create Purchase Items
-            const purchaseItems = purchaseBillItems.map(item => ({
+            const purchaseItems = normalizedItems.map(item => ({
                 userId,
                 productId: item.productId,
                 purchaseBillId: purchaseBill._id,
@@ -121,6 +123,7 @@ module.exports = {
             const { purchaseBillItems } = req.body;
             const userId = req.user.id;
             const purchaseBillId = req.params.id;
+            const { items: normalizedItems, ...billTotals } = calculateBill(purchaseBillItems, req.body.isGSTBill);
 
             // Check if purchase bill exists
             const existingPurchaseBill = await DB.purchase.findOne({ _id: purchaseBillId, userId })
@@ -159,13 +162,13 @@ module.exports = {
             }
 
             // Delete existing purchase items
-            await DB.purchaseItem.deleteMany({ purchaseBillId });
+            await DB.purchaseItem.deleteMany({ purchaseBillId, userId });
 
             // Update Purchase Bill
-            await DB.purchase.findOneAndUpdate({ _id: purchaseBillId, userId }, { ...req.body, vendorId }, { new: true });
+            await DB.purchase.findOneAndUpdate({ _id: purchaseBillId, userId }, { billNo: req.body.billNo.trim(), billDate: req.body.billDate, isGSTBill: req.body.isGSTBill, remarks: req.body.remarks || "", vendorId, ...billTotals }, { new: true });
 
             // Create new purchase items
-            const newPurchaseItems = purchaseBillItems.map(item => ({
+            const newPurchaseItems = normalizedItems.map(item => ({
                 userId,
                 productId: item.productId,
                 purchaseBillId,
@@ -191,10 +194,10 @@ module.exports = {
                     billNo: req.body.billNo,
                     billDate: req.body.billDate,
                     vendorId,
-                    amount: req.body.totalAmount,
-                    GSTPercentage: req.body.GSTPercentage,
-                    GSTAmount: req.body.GSTAmount,
-                    taxableAmount: req.body.finalAmount,
+                    amount: billTotals.totalAmount,
+                    GSTPercentage: billTotals.GSTPercentage,
+                    GSTAmount: billTotals.GSTAmount,
+                    taxableAmount: billTotals.finalAmount,
                 }, { new: true })
             }
             return response.OK({ res, message: messages.PURCHASE_UPDATED_SUCCESSFULLY });

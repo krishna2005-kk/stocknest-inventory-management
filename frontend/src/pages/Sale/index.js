@@ -106,13 +106,10 @@ const SaleBillList = (props) => {
     const handlePrint = async (id) => {
         setIsPrinting(true);
         try {
-            const response = await axios.get(`${Url}/invoice/${id}`, config);
-
-            if (response.data.viewLink) {
-                window.open(response.data.viewLink, "_blank");
-            } else {
-                toast.error("Failed to generate PDF");
-            }
+            const response = await axios.get(`${Url}/invoice/${id}`, { ...config, responseType: "blob" });
+            const pdfUrl = window.URL.createObjectURL(new Blob([response.data], { type: "application/pdf" }));
+            window.open(pdfUrl, "_blank", "noopener,noreferrer");
+            window.setTimeout(() => window.URL.revokeObjectURL(pdfUrl), 60_000);
         } catch (error) {
             toast.error(error.response?.data?.message || "Error printing bill");
         } finally {
