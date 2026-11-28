@@ -1,0 +1,135 @@
+body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f3f3f3;
+}
+
+.customer-care-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 2rem;
+    position: relative;
+}
+
+/* Back Arrow */
+.customer-care-container .back-arrow {
+    position: absolute;
+    top: 1.5rem;
+    left: 1.5rem;
+    font-size: 1.5rem;
+    color: #3498db;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.customer-care-container .back-arrow:hover {
+    color: #2980b9;
+}
+
+/* Main Content */
+.customer-care-content {
+    max-width: 900px;
+    width: 100%;
+    background-color: #ffffff;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.customer-care-title {
+    font-size: 2.75rem;
+    color: #2c3e50;
+    margin-bottom: 1rem;
+    font-weight: 600;
+}
+
+.customer-care-text {
+    font-size: 1.1rem;
+    color: #555;
+    margin-bottom: 2rem;
+    line-height: 1.8;
+}
+
+.customer-care-info {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+
+.contact-method {
+    background-color: #f9f9f9;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    width: 300px;
+    text-align: center;
+}
+
+.contact-method:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.icon-container {
+    margin-bottom: 1.5rem;
+}
+
+.icon-container svg {
+    color: #3498db;
+}
+
+.contact-method h3 {
+    font-size: 1.5rem;
+    color: #34495e;
+    margin-bottom: 1rem;
+    font-weight: 500;
+}
+
+.contact-method p {
+    font-size: 1rem;
+    color: #555;
+    margin-bottom: 0;
+}
+
+.contact-method a {
+    color: #3498db;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.contact-method a:hover {
+    color: #2980b9;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .customer-care-container {
+        padding: 1rem;
+    }
+
+    .customer-care-title {
+        font-size: 2rem;
+    }
+
+    .customer-care-text {
+        font-size: 1rem;
+    }
+
+    .contact-method {
+        width: 100%;
+        padding: 1.5rem;
+    }
+
+    .customer-care-container .back-arrow {
+        top: 1rem;
+        left: 1rem;
+        font-size: 1.25rem;
+    }
+}

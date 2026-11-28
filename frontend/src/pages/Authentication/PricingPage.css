@@ -1,0 +1,555 @@
+body {
+  margin: 0;
+  font-family: 'Arial', sans-serif;
+}
+
+/* Header Section */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background-color: #ffffff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.company-logo {
+  height: 40px;
+}
+
+.company-name {
+  font-size: 1.25rem;
+  font-weight: bold;
+  color: #1a202c;
+}
+
+.header-center .nav-links {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.nav-link {
+  background: none;
+  border: none;
+  font-size: 1rem;
+  color: #1a202c;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.nav-link:hover {
+  color: #3b82f6;
+}
+
+.header-right {
+  display: flex;
+  gap: 1rem;
+}
+
+.signup-button,
+.login-button {
+  padding: 0.5rem 1.5rem;
+  border-radius: 0.375rem;
+  font-weight: 500;
+  transition: background-color 0.3s;
+  border: none;
+  cursor: pointer;
+}
+
+.signup-button {
+  background-color: #3b82f6;
+  color: white;
+}
+
+.signup-button:hover {
+  background-color: #2563eb;
+}
+
+.login-button {
+  background-color: #10b981;
+  color: white;
+}
+
+.login-button:hover {
+  background-color: #059669;
+}
+
+/* Hero Section Styling */
+#hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 80px 5%;
+    background: linear-gradient(135deg, #007BFF, #00C6FF); /* Gradient background */
+    color: white;
+    border-radius: 15px;
+    overflow: hidden;
+    position: relative;
+    margin: 20px 0;
+}
+
+.hero-content {
+    max-width: 600px;
+    z-index: 2;
+}
+
+#hero h1 {
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    line-height: 1.2;
+    animation: fadeInUp 1s ease-out;
+}
+
+#hero p {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+    animation: fadeInUp 1.5s ease-out;
+}
+
+.cta-button {
+    display: inline-block;
+    padding: 15px 40px;
+    background-color: #ffffff;
+    color: #007BFF;
+    text-decoration: none;
+    border-radius: 30px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    animation: fadeInUp 2s ease-out;
+}
+
+.cta-button:hover {
+    background-color: #f0f0f0;
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.hero-image img {
+    max-width: 500px;
+    height: auto;
+    animation: float 4s ease-in-out infinite;
+}
+
+/* Floating Animation for Image */
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+/* Fade-In Animation for Text */
+@keyframes fadeInUp {
+    0% {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    #hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 60px 5%;
+    }
+
+    .hero-content {
+        max-width: 100%;
+    }
+
+    #hero h1 {
+        font-size: 2.5rem;
+    }
+
+    #hero p {
+        font-size: 1rem;
+    }
+
+    .hero-image img {
+        max-width: 100%;
+        margin-top: 30px;
+    }
+}
+/* About Section */
+/* About Us Section Styling */
+#about-us {
+    background-color: #f9f9f9; /* Light background for contrast */
+    padding: 40px 20px;
+    text-align: center;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+    margin: 20px 0;
+}
+
+#about-us h2 {
+    font-size: 2.5rem;
+    color: #333; /* Dark text for readability */
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+#about-us p {
+    font-size: 1.1rem;
+    color: #555; /* Slightly lighter text for paragraphs */
+    line-height: 1.8;
+    max-width: 800px;
+    margin: 0 auto 20px auto; /* Center-align paragraphs */
+}
+
+#about-us .explore-now {
+    display: inline-block;
+    padding: 12px 30px;
+    background-color: #007BFF; /* Primary button color */
+    color: white;
+    text-decoration: none;
+    border-radius: 25px; /* Rounded corners for the button */
+    font-size: 1rem;
+    font-weight: 500;
+    transition: background-color 0.3s ease; /* Smooth hover effect */
+    margin-top: 20px;
+}
+
+#about-us .explore-now:hover {
+    background-color: #0056b3; /* Darker shade on hover */
+    transform: translateY(-2px); /* Slight lift effect */
+    box-shadow: 0 4px 12px rgba(0, 123, 255, 0.3); /* Glow effect on hover */
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    #about-us h2 {
+        font-size: 2rem; /* Smaller heading for mobile */
+    }
+
+    #about-us p {
+        font-size: 1rem; /* Smaller text for mobile */
+    }
+
+    #about-us .explore-now {
+        padding: 10px 25px; /* Smaller button for mobile */
+        font-size: 0.9rem;
+    }
+}
+
+/* Features Section */
+.features-section {
+  padding: 4rem 2rem;
+  background-color: #f9fafb;
+}
+
+.features-title {
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: #1a202c;
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.feature-card {
+  background: linear-gradient(135deg, #ffffff, #f0f0f0);
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.feature-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.feature-title {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #2c3e50;
+  margin-bottom: 1rem;
+}
+
+.feature-description {
+  font-size: 1rem;
+  color: #4a5568;
+  line-height: 1.6;
+}
+
+/* Gradient Backgrounds for Feature Cards */
+.feature-card:nth-child(1) {
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+}
+
+.feature-card:nth-child(2) {
+  background: linear-gradient(135deg, #a1c4fd, #c2e9fb);
+}
+
+.feature-card:nth-child(3) {
+  background: linear-gradient(135deg, #fbc2eb, #a6c1ee);
+}
+
+.feature-card:nth-child(4) {
+  background: linear-gradient(135deg, #84fab0, #8fd3f4);
+}
+
+.feature-card:nth-child(5) {
+  background: linear-gradient(135deg, #ffecd2, #fcb69f);
+}
+
+.feature-card:nth-child(6) {
+  background: linear-gradient(135deg, #ff9a9e, #fecfef);
+}
+
+.feature-card:nth-child(7) {
+  background: linear-gradient(135deg, #a18cd1, #fbc2eb);
+}
+
+.feature-card:nth-child(8) {
+  background: linear-gradient(135deg, #f6d365, #fda085);
+}
+
+.feature-card:nth-child(9) {
+  background: linear-gradient(135deg, #fbc2eb, #a6c1ee);
+}
+
+.feature-card:nth-child(10) {
+  background: linear-gradient(135deg, #a1c4fd, #c2e9fb);
+}
+
+.feature-card:nth-child(11) {
+  background: linear-gradient(135deg, #84fab0, #8fd3f4);
+}
+
+/* Pricing Cards Section */
+.pricing-cards {
+  padding: 4rem 1rem;
+  background-color: #f9fafb;
+}
+
+.pricing-title {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #1a202c;
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.pricing-card {
+  background-color: #ffffff;
+  padding: 2rem;
+  border-radius: 0.5rem;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.pricing-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Background Colors for Cards */
+.free-card {
+  background-color: #e3fafc;
+}
+
+.free-card .get-started-button {
+  background-color: #10b981;
+}
+
+.free-card .get-started-button:hover {
+  background-color: #059669;
+}
+
+.one-month-card {
+  background-color: #fff3e6;
+}
+
+.one-month-card .get-started-button {
+  background-color: #3b82f6;
+}
+
+.one-month-card .get-started-button:hover {
+  background-color: #2563eb;
+}
+
+.six-months-card {
+  background-color: #f0f4ff;
+}
+
+.six-months-card .get-started-button {
+  background-color: #8b5cf6;
+}
+
+.six-months-card .get-started-button:hover {
+  background-color: #7c3aed;
+}
+
+.one-year-card {
+  background-color: #e6fffa;
+}
+
+.one-year-card .get-started-button {
+  background-color: #1a202c;
+}
+
+.one-year-card .get-started-button:hover {
+  background-color: #2d3748;
+}
+
+.plan-title {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #1a202c;
+  margin-bottom: 0.5rem;
+}
+
+.plan-subtitle {
+  font-size: 1rem;
+  color: #4a5568;
+  margin-bottom: 1rem;
+}
+
+.plan-price {
+  font-size: 1.75rem;
+  font-weight: bold;
+  color: #1a202c;
+  margin-bottom: 1.5rem;
+}
+
+.plan-features {
+  list-style: none;
+  padding: 0;
+  margin-bottom: 2rem;
+}
+
+.plan-features li {
+  font-size: 0.875rem;
+  color: #4a5568;
+  margin-bottom: 0.75rem;
+}
+
+.get-started-button {
+  padding: 0.75rem 2rem;
+  border-radius: 0.375rem;
+  font-weight: 500;
+  transition: background-color 0.3s;
+  border: none;
+  cursor: pointer;
+  width: 100%;
+  font-size: 1rem;
+  color: white;
+}
+
+/* Footer Section */
+.footer {
+  padding: 2rem 1rem;
+  background-color: #1a202c;
+  color: white;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem 0;
+}
+
+.footer-section {
+  flex: 1;
+  margin: 0 1rem;
+}
+
+.footer-section-title {
+  font-size: 1.125rem;
+  font-weight: bold;
+  margin-bottom: 1rem;
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.footer-link {
+  color: white;
+  text-decoration: none;
+  font-size: 0.875rem;
+  transition: color 0.3s;
+}
+
+.footer-link:hover {
+  color: #3b82f6;
+}
+
+.social-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.social-link {
+  color: white;
+  text-decoration: none;
+  font-size: 0.875rem;
+  transition: color 0.3s;
+}
+
+.social-link:hover {
+  color: #3b82f6;
+}
+
+.copyright-section {
+  text-align: center;
+  padding: 1rem 0;
+  border-top: 1px solid #2d3748;
+  margin-top: 2rem;
+}
+
+.copyright-text {
+  font-size: 0.875rem;
+  color: white;
+}
+
+.copyright-link {
+  color: white;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.copyright-link:hover {
+  color: #3b82f6;
+}

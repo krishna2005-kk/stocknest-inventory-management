@@ -1,0 +1,72 @@
+.loader-overlay {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background-color: rgba(255, 255, 255, 0.9);
+  position: fixed;
+  width: 100%;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+}
+
+/* Loader Content */
+.loader-content {
+  text-align: center;
+  position: relative;
+}
+
+/* Rotating Icons */
+.loader-icons {
+  position: relative;
+  width: 100px;
+  height: 100px;
+  animation: rotateIcons 3s linear infinite;
+}
+
+.loader-icon {
+  position: absolute;
+  font-size: 24px;
+  color: #007bff;
+  transition: transform 0.3s ease-in-out;
+}
+
+/* Center Spinner */
+.loader-spinner {
+  margin-top: 50px;
+}
+
+.spinner-icon {
+  font-size: 40px;
+  color: #007bff;
+  animation: spin 1s linear infinite;
+}
+
+/* Loading Text */
+.loader-text {
+  font-size: 18px;
+  font-weight: bold;
+  color: #555;
+  margin-top: 10px;
+}
+
+/* Keyframes for Icon Rotation */
+@keyframes rotateIcons {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Keyframes for Spinner */
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}

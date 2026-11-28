@@ -1,0 +1,286 @@
+
+.row.mt-3 {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+/* Dropdown Select */
+select.form-control {
+    appearance: none;
+    background: #fff url('data:image/svg+xml;utf8,<svg fill=\"%23007bff\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M7 10l5 5 5-5H7z\"/></svg>') no-repeat right 15px center;
+    background-size: 16px;
+    padding-right: 40px;
+    cursor: pointer;
+}
+
+/* On Hover */
+.form-control:hover {
+    border-color: #0056b3;
+}
+
+@media (max-width: 768px) {
+    .row.mt-3 {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .col-md-6, .col-md-3 {
+        width: 100%;
+    }
+}
+
+/* Custom table styling */
+.custom-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin: 20px 0;
+    font-size: 0.875rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.custom-table thead {
+    background: linear-gradient(135deg, #003f7d 0%, #005b9b 100%);
+    color: #ffffff;
+    border-bottom: 2px solid #005b9b;
+}
+
+.custom-table th {
+    padding: 12px 15px;
+    text-align: left;
+    font-weight: bold;
+}
+
+.custom-table td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #dee2e6;
+}
+
+.custom-table tbody tr {
+    transition: background-color 0.3s, transform 0.3s;
+}
+
+.custom-table tbody tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+.custom-table tbody tr:hover {
+    background-color: #e9ecef;
+    transform: scale(1.01);
+}
+
+.custom-table tbody td:last-child {
+    display: flex;
+    justify-content: center !important;
+    gap: 10px;
+}
+
+/* Pagination styling */
+.pagination {
+    margin: 0;
+}
+
+.page-item.active .page-link {
+    background-color: #007bff;
+    border-color: #007bff;
+}
+
+.page-link {
+    color: #007bff;
+    border: 1px solid #dee2e6;
+    margin: 0 2px;
+    border-radius: 4px;
+}
+
+.page-link:hover {
+    color: #0056b3;
+    background-color: #e9ecef;
+    border-color: #dee2e6;
+}
+
+/* Search and filter styling */
+.form-control {
+    border-radius: 4px;
+    border: 1px solid #ddd;
+    padding: 8px;
+    font-size: 14px;
+}
+
+.form-control:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+    outline: none;
+}
+
+/* Custom CSS for the "Add Product" button */
+.add-product-btn {
+    width: auto;
+    padding: 8px 16px;
+    font-size: 14px;
+    background-color: #007bff !important ;
+    color: white !important ;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.add-product-btn:hover {
+    background-color: #0056b3 !important ;
+}
+
+.add-product-btn:active {
+    background-color: #004080 !important ;
+}
+
+/* Custom CSS for the Total Amount */
+.total-amount {
+    font-weight: bold;
+    border-top: 2px solid #000;
+    padding-bottom: 2px;
+}
+
+/* Custom CSS for the Cancel and Submit buttons */
+.cancel-btn, .submit-btn {
+    width: auto;
+    padding: 8px 16px;
+    font-size: 14px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Cancel Button */
+.cancel-btn {
+    background-color: #6c757d !important ;
+    color: white !important ;
+    border: none;
+    width: 200px;
+}
+
+.cancel-btn:hover {
+    background-color: #5a6268 !important ;
+}
+
+.cancel-btn:active {
+    background-color: #4a5257 !important ;
+}
+
+/* Submit Button */
+.submit-btn {
+    background-color: #007bff !important ;
+    color: white !important ;
+    border: none;
+    width: 200px;
+}
+
+.submit-btn:hover {
+    background-color: #0056b3 !important ;
+}
+
+.submit-btn:active {
+    background-color: #004080 !important ;
+}
+
+
+.filter-box {
+    z-index: 1000;
+    width: 400px;
+    right: 0;
+    border: 1px solid #ddd;
+    background-color: #fff;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.filter-box.open {
+    opacity: 1;
+    visibility: visible;
+}
+
+.filter-box .form-group {
+    margin-bottom: 15px;
+}
+
+.filter-box label {
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.filter-box .form-control {
+    width: 100%;
+    padding: 6px 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+.filter-box .btn {
+    padding: 6px 12px;
+    border-radius: 4px;
+}
+
+.filter-icon {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 6px 12px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Loader Overlay */
+.loader-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7); /* Semi-transparent black background */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000; /* Ensure it's on top of everything */
+}
+
+/* Loader Content */
+.loader-content {
+    background: white;
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    text-align: center;
+}
+
+/* Spinner Animation */
+.spinner {
+    border: 4px solid rgba(0, 0, 0, 0.1);
+    border-top: 4px solid #007bff; /* Blue color */
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 1rem;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* Loader Text */
+.loader-text {
+    font-size: 1.2rem;
+    color: #333;
+    margin: 0;
+}

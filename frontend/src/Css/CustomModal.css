@@ -1,0 +1,339 @@
+/* Logout Modal Styles */
+.logout-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  backdrop-filter: blur(5px);
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.logout-modal .modal-content {
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  background: #ffffff;
+  padding: 30px;
+  width: 400px;
+  text-align: center;
+  animation: slideIn 0.3s ease-in-out;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateY(-20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.logout-modal .modal-header {
+  background: linear-gradient(135deg, #007bff, #02b5b5);
+  color: #ffffff;
+  border-top-left-radius: 16px;
+  border-top-right-radius: 16px;
+  padding: 20px;
+  margin: -30px -30px 20px -30px;
+}
+
+.logout-modal .modal-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.logout-modal .modal-body {
+  font-size: 1.1rem;
+  color: #555;
+  padding: 20px 0;
+  line-height: 1.6;
+}
+
+.logout-modal .modal-footer {
+  border-top: 1px solid #eee;
+  padding: 20px 0 0 0;
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+.logout-modal .btn-primary {
+  background: linear-gradient(135deg, #007bff, #02b5b5);
+  border: none;
+  font-weight: 600;
+  color: #fff;
+  padding: 12px 24px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 4px 6px rgba(0, 123, 255, 0.2);
+}
+
+.logout-modal .btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0, 123, 255, 0.3);
+}
+
+.logout-modal .btn-outline-secondary {
+  background: transparent;
+  border: 2px solid #007bff;
+  font-weight: 600;
+  color: #007bff;
+  padding: 12px 24px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
+}
+
+.logout-modal .btn-outline-secondary:hover {
+  background: #007bff;
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+/* Notification Section */
+.navbar-icon-container {
+    position: relative;
+    cursor: pointer;
+}
+
+.notification-badge {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background-color: red;
+    color: white;
+    border-radius: 50%;
+    padding: 2px 6px;
+    font-size: 12px;
+}
+
+/* Notification Dropdown Container */
+.notifications-dropdown {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background-color: white;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    width: 300px;
+    max-height: 400px;
+    overflow-y: auto;
+    z-index: 1000;
+}
+
+/* Notification Header */
+.notifications-header {
+    padding: 12px 16px;
+    border-bottom: 1px solid #e0e0e0;
+    font-size: 16px;
+    font-weight: bold;
+    color: #333;
+    background-color: #f9f9f9;
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+}
+
+/* Notification Items */
+.notification-item {
+    padding: 12px 16px;
+    border-bottom: 1px solid #f0f0f0;
+    transition: background-color 0.2s ease;
+}
+
+.notification-item:hover {
+    background-color: #f9f9f9;
+}
+
+.notification-item:last-child {
+    border-bottom: none;
+}
+
+.notification-item p {
+    margin: 0;
+    font-size: 14px;
+    color: #333;
+    line-height: 1.5;
+}
+
+/* Calendar Dropdown */
+.today-date-container {
+  position: relative;
+  cursor: pointer;
+}
+
+.today-date {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 4px;
+  background: #f5f5f5;
+  transition: background 0.3s ease;
+}
+
+.today-date:hover {
+  background: #e0e0e0;
+}
+
+.calendar-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  margin-top: 8px;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+  z-index: 1000;
+  overflow: hidden;
+}
+
+/* Custom Calendar Styling */
+.custom-calendar {
+  width: 300px;
+  max-width: 100%;
+  border: none;
+  border-radius: 12px;
+  font-family: "Arial", sans-serif;
+  background: linear-gradient(135deg, #ffffff, #f9f9f9);
+  padding: 16px;
+}
+
+.custom-calendar .react-calendar__navigation {
+  background: linear-gradient(135deg, #007bff, #0056b3);
+  color: white;
+  border-radius: 12px 12px 0 0;
+  padding: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.custom-calendar .react-calendar__navigation button {
+  color: white;
+  min-width: 44px;
+  background: none;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.custom-calendar .react-calendar__navigation button:enabled:hover,
+.custom-calendar .react-calendar__navigation button:enabled:focus {
+  background: rgba(255, 255, 255, 0.1);
+  transform: scale(1.1);
+}
+
+.custom-calendar .react-calendar__navigation button[disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.custom-calendar .react-calendar__month-view__weekdays {
+  text-align: center;
+  text-transform: uppercase;
+  font-weight: bold;
+  font-size: 12px;
+  color: #007bff;
+  margin: 12px 0;
+}
+
+.custom-calendar .react-calendar__month-view__weekdays__weekday {
+  padding: 8px;
+}
+
+.custom-calendar .react-calendar__month-view__days__day--weekend {
+  color: #d10000;
+}
+
+.custom-calendar .react-calendar__tile {
+  padding: 12px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  background: transparent;
+  color: #333;
+  font-weight: 500;
+}
+
+.custom-calendar .react-calendar__tile:enabled:hover,
+.custom-calendar .react-calendar__tile:enabled:focus {
+  background: linear-gradient(135deg, #007bff, #0056b3);
+  color: white;
+  transform: scale(1.05);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.custom-calendar .react-calendar__tile--now {
+  background: linear-gradient(135deg, #ffdd57, #ffc107);
+  color: white;
+}
+
+.custom-calendar .react-calendar__tile--now:enabled:hover,
+.custom-calendar .react-calendar__tile--now:enabled:focus {
+  background: linear-gradient(135deg, #ffc107, #ff9800);
+  color: white;
+}
+
+.custom-calendar .react-calendar__tile--active {
+  background: linear-gradient(135deg, #007bff, #0056b3);
+  color: white;
+}
+
+.custom-calendar .react-calendar__tile--active:enabled:hover,
+.custom-calendar .react-calendar__tile--active:enabled:focus {
+  background: linear-gradient(135deg, #0056b3, #003f7f);
+  transform: scale(1.05);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.custom-calendar .react-calendar__year-view__months__month,
+.custom-calendar .react-calendar__decade-view__years__year,
+.custom-calendar .react-calendar__century-view__decades__decade {
+  padding: 12px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.custom-calendar .react-calendar__year-view__months__month:enabled:hover,
+.custom-calendar .react-calendar__decade-view__years__year:enabled:hover,
+.custom-calendar .react-calendar__century-view__decades__decade:enabled:hover {
+  background: linear-gradient(135deg, #007bff, #0056b3);
+  color: white;
+  transform: scale(1.05);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.custom-calendar .react-calendar__year-view__months__month--active,
+.custom-calendar .react-calendar__decade-view__years__year--active,
+.custom-calendar .react-calendar__century-view__decades__decade--active {
+  background: linear-gradient(135deg, #007bff, #0056b3);
+  color: white;
+}
+
+.custom-calendar .react-calendar__year-view__months__month--active:enabled:hover,
+.custom-calendar .react-calendar__decade-view__years__year--active:enabled:hover,
+.custom-calendar .react-calendar__century-view__decades__decade--active:enabled:hover {
+  background: linear-gradient(135deg, #0056b3, #003f7f);
+  transform: scale(1.05);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}

@@ -1,0 +1,117 @@
+.custom-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin: 20px 0;
+    font-size: 0.875rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    overflow: hidden;
+    background: white;
+}
+
+.custom-table thead {
+    background: linear-gradient(135deg, #003f7d 0%, #005b9b 100%);
+    color: #000000;
+    border-bottom: 2px solid #005b9b;
+}
+
+.custom-table th {
+    padding: 12px 15px;
+    text-align: left;
+    font-weight: bold;
+    font-size: 1rem;
+}
+
+.custom-table td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #dee2e6;
+    position: relative;
+    overflow: hidden;
+}
+
+.custom-table tbody tr {
+    transition: background-color 0.3s, transform 0.3s, box-shadow 0.3s;
+}
+
+.custom-table tbody tr:nth-child(even) {
+    background-color: #fafafa;
+    border-radius: 4px;
+}
+
+.custom-table tbody tr:hover {
+    background-color: #e8e8e87d !important;
+    transform: scale(1.02);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.custom-table tbody td:last-child {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.action-icons a {
+    font-size: 1.3rem;
+    transition: color 0.3s ease, transform 0.3s ease, background-color 0.3s ease;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.action-icons a:hover {
+    transform: scale(1.2);
+    background-color: rgba(0, 123, 255, 0.1);
+}
+
+/* Search and filter styling */
+.search-box {
+    position: relative;
+}
+
+.search-box .search-icon {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #7f8c8d;
+}
+
+.search-box input {
+    padding-left: 35px;
+}
+
+.entries-selector {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.entries-selector select {
+    width: auto;
+}
+
+/* Pagination styling */
+.pagination {
+    margin: 0;
+}
+
+.page-item.active .page-link {
+    background-color: #3498db;
+    border-color: #3498db;
+}
+
+.page-link {
+    color: #3498db;
+    border: 1px solid #ddd;
+    margin: 0 2px;
+    border-radius: 4px;
+}
+
+.page-link:hover {
+    color: #2980b9;
+    background-color: #f5f6fa;
+    border-color: #ddd;
+}
