@@ -19,7 +19,7 @@ import "react-calendar/dist/Calendar.css";
 import "../Css/CustomModal.css";
 import "../Css/Sidebar.css";
 import { Url, ServerUrl, config } from "../Url";
-import moment from "moment";
+import { buildNotifications } from "./notificationUtils";
 
 const Header = () => {
   const [profilePicture, setProfilePicture] = useState(defaultProfilePicture);
@@ -51,39 +51,16 @@ const Header = () => {
         setShopName(userData.shopName);
       }
 
-      // Check plan expiry
-      if (userData?.expiryDate) {
-        const today = moment();
-        const expiryDate = moment(userData.expiryDate);
-        const daysLeft = expiryDate.diff(today, "days");
-
-        // Add plan expiry notification if 2 days or less are left
-        if (daysLeft <= 2 && daysLeft >= 0) {
-          setNotifications((prevNotifications) => [
-            ...prevNotifications,
-            {
-              message: `Your plan expires in ${daysLeft} day(s). Please renew to continue using the service.`,
-              type: "plan-expiry",
-            },
-          ]);
-        }
-      }
-
-      // Fetch low stock notifications
+      // Fetch low-stock and plan-expiry notifications together.
       const productResponse = await axios.get(`${Url}/product`, config);
-      const lowStockNotifications = productResponse.data.payload.productData
-        .filter((item) => item.stock <= 5)
-        .map((item) => ({
-          message: `Low stock for ${item.productName}. Current stock: ${item.stock}. Please reorder!`,
-          productId: item._id,
-        }));
+      const productData = productResponse.data.payload.productData || [];
 
       // Fetch tasks
       const taskResponse = await axios.get(`${Url}/task`, config);
       const tasks = taskResponse.data.payload.taskData;
 
       // Update state
-      setNotifications(lowStockNotifications);
+      setNotifications(buildNotifications(userData, productData));
       setTasks(tasks);
     } catch (error) {
       console.error("Failed to fetch data:", error);

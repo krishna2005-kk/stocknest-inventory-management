@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Link, useLocation } from "react-router-dom";
-import { FaHome, FaUsers, FaCog, FaSignOutAlt, FaUserPlus } from "react-icons/fa";
+import { FaHome, FaUsers, FaCog, FaSignOutAlt, FaUserPlus, FaClipboardList } from "react-icons/fa";
 import { toast } from "react-toastify";
 import LogoutModal from "./LogoutModal";
 import logo from "../assets/StockNest.jpg";
@@ -47,6 +47,12 @@ const Sidebar = () => {
             <Link to="/customers" className="menu-link">
               <FaUsers className="icon" />
               <span>Customers</span>
+            </Link>
+          </li>
+          <li className={location.pathname === "/audit-logs" ? "active" : ""}>
+            <Link to="/audit-logs" className="menu-link">
+              <FaClipboardList className="icon" />
+              <span>Activity Logs</span>
             </Link>
           </li>
           <li className={location.pathname === "/signup" ? "active" : ""}>

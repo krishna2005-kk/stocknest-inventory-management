@@ -7,6 +7,7 @@ import Signup from "./components/Signup";
 import Dashboard from "./components/Dashboard";
 import Customers from "./components/Customers";
 import Settings from "./components/Settings"; // Import the Settings component
+import AuditLogs from "./components/AuditLogs";
 import Navbar from "./components/Navbar";
 import Sidebar from "./components/Sidebar";
 import "./styles/App.css";
@@ -61,6 +62,9 @@ const TabTitleUpdater = () => {
         break;
       case "/settings":
         document.title = "Settings | Admin Panel";
+        break;
+      case "/audit-logs":
+        document.title = "Activity Logs | Admin Panel";
         break;
       case "/login":
         document.title = "Login | Admin Panel";
@@ -137,6 +141,16 @@ function App() {
             <RequireAdmin>
               <Layout>
                 <Settings />
+              </Layout>
+            </RequireAdmin>
+          }
+        />
+        <Route
+          path="/audit-logs"
+          element={
+            <RequireAdmin>
+              <Layout>
+                <AuditLogs />
               </Layout>
             </RequireAdmin>
           }

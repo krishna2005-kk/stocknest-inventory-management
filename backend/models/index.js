@@ -9,6 +9,7 @@ module.exports = {
     sale: require("./saleBill.model"),
     saleItem: require('./sale-item.model'),
     report: require("./report.model"),
+    auditLog: require("./auditLog.model"),
     expense: require("./expense.model"),
     income: require("./income.model")
 };

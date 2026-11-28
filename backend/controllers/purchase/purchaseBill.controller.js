@@ -2,6 +2,7 @@ const response = require("../../helpers/response.helper");
 const DB = require("../../models");
 const { USER_TYPE: { ADMIN }, TRASANCTION_TYPE } = require("../../json/enum.json");
 const messages = require("../../json/message.json")
+const { aggregateQuantities, canReversePurchase } = require("../../helpers/inventory.helper");
 
 module.exports = {
     /* Get Purchase Bill API */
@@ -134,14 +135,10 @@ module.exports = {
             const existingItems = await DB.purchaseItem.find({ purchaseBillId, userId });
 
             // Do not remove quantity that has already been consumed by sales.
-            const existingQtyByProduct = new Map();
-            for (const item of existingItems) {
-                const key = String(item.productId);
-                existingQtyByProduct.set(key, (existingQtyByProduct.get(key) || 0) + item.qty);
-            }
+            const existingQtyByProduct = aggregateQuantities(existingItems);
             for (const [productId, qty] of existingQtyByProduct) {
                 const product = await DB.product.findOne({ _id: productId, userId });
-                if (!product || product.stock < qty) {
+                if (!product || !canReversePurchase(product.stock, qty)) {
                     return response.BAD_REQUEST({ res, message: "This purchase cannot be updated because some of its stock has already been used." });
                 }
             }
@@ -215,14 +212,10 @@ module.exports = {
             if (!purchaseBill) return response.NOT_FOUND({ res, message: messages.PURCHASE_NOT_FOUND });
 
             const purchaseItems = await DB.purchaseItem.find({ purchaseBillId: req.params.id, userId });
-            const qtyByProduct = new Map();
-            for (const item of purchaseItems) {
-                const key = String(item.productId);
-                qtyByProduct.set(key, (qtyByProduct.get(key) || 0) + item.qty);
-            }
+            const qtyByProduct = aggregateQuantities(purchaseItems);
             for (const [productId, qty] of qtyByProduct) {
                 const product = await DB.product.findOne({ _id: productId, userId });
-                if (!product || product.stock < qty) {
+                if (!product || !canReversePurchase(product.stock, qty)) {
                     return response.BAD_REQUEST({ res, message: "This purchase cannot be deleted because some of its stock has already been used." });
                 }
             }

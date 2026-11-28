@@ -2,6 +2,7 @@ const response = require("../../helpers/response.helper");
 const DB = require("../../models");
 const { USER_TYPE: { ADMIN }, TRASANCTION_TYPE } = require("../../json/enum.json");
 const messages = require("../../json/message.json")
+const { aggregateQuantities, canFulfillSale } = require("../../helpers/inventory.helper");
 
 module.exports = {
     /* Get Sale Bill API */
@@ -60,11 +61,7 @@ module.exports = {
             let insufficientStockProducts = [];
             let productUpdates = [];
 
-            const requestedQtyByProduct = new Map();
-            for (const item of saleBillItems) {
-                const key = String(item.productId);
-                requestedQtyByProduct.set(key, (requestedQtyByProduct.get(key) || 0) + item.qty);
-            }
+            const requestedQtyByProduct = aggregateQuantities(saleBillItems);
 
             for (const [productId, qty] of requestedQtyByProduct) {
                 const product = await DB.product.findOne({ _id: productId, userId });
@@ -145,16 +142,8 @@ module.exports = {
                 return response.NOT_FOUND({ res, message: messages.CUSTOMER_NOT_FOUND });
             }
 
-            const previousQtyByProduct = new Map();
-            for (const item of existingItems) {
-                const key = String(item.productId);
-                previousQtyByProduct.set(key, (previousQtyByProduct.get(key) || 0) + item.qty);
-            }
-            const requestedQtyByProduct = new Map();
-            for (const item of saleBillItems) {
-                const key = String(item.productId);
-                requestedQtyByProduct.set(key, (requestedQtyByProduct.get(key) || 0) + item.qty);
-            }
+            const previousQtyByProduct = aggregateQuantities(existingItems);
+            const requestedQtyByProduct = aggregateQuantities(saleBillItems);
 
             const productUpdates = [];
             for (const [productId, qty] of requestedQtyByProduct) {
@@ -163,8 +152,9 @@ module.exports = {
                     return response.NOT_FOUND({ res, message: `Product with ID ${productId} not found` });
                 }
 
-                const availableStock = product.stock + (previousQtyByProduct.get(productId) || 0);
-                if (qty > availableStock) {
+                const previouslySoldQty = previousQtyByProduct.get(productId) || 0;
+                const availableStock = product.stock + previouslySoldQty;
+                if (!canFulfillSale(product.stock, qty, previouslySoldQty)) {
                     return response.BAD_REQUEST({ res, message: `Insufficient stock for Product ID ${productId}. Available quantity: ${availableStock}` });
                 }
                 productUpdates.push({ productId, qty });

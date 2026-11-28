@@ -9,6 +9,7 @@ import {
     faPercent,
 } from "@fortawesome/free-solid-svg-icons";
 import "./Report.css";
+import { isInReportingPeriod } from "./reportFilters";
 
 const Report = () => {
     const [transactions, setTransactions] = useState([]);
@@ -19,6 +20,7 @@ const Report = () => {
     const [currentPage, setCurrentPage] = useState(1);
     const [filter, setFilter] = useState("all");
     const [showGST, setShowGST] = useState(false);
+    const [period, setPeriod] = useState("all");
 
     const URL = Url + "/reports";
 
@@ -64,9 +66,14 @@ const Report = () => {
             (filter === "sale" && transaction.transaction_type === "sale");
 
         const matchesGST = !showGST || transaction.GSTPercentage > 0;
+        const matchesPeriod = isInReportingPeriod(transaction.billDate, period);
 
-        return matchesSearchQuery && matchesFilter && matchesGST;
+        return matchesSearchQuery && matchesFilter && matchesGST && matchesPeriod;
     });
+
+    useEffect(() => {
+        setCurrentPage(1);
+    }, [searchQuery, filter, showGST, period]);
 
     // Pagination logic
     const indexOfLastRecord = currentPage * recordsPerPage;
@@ -127,7 +134,7 @@ const Report = () => {
                         <h5 className="card-title">Total Purchases</h5>
                         <p className="card-value">
                             ₹{" "}
-                            {transactions
+                            {filteredData
                                 .filter((t) => t.transaction_type === "purchase")
                                 .reduce((sum, t) => sum + t.amount, 0)
                                 .toFixed(2)}
@@ -148,7 +155,7 @@ const Report = () => {
                         <h5 className="card-title">Total Sales</h5>
                         <p className="card-value">
                             ₹{" "}
-                            {transactions
+                            {filteredData
                                 .filter((t) => t.transaction_type === "sale")
                                 .reduce((sum, t) => sum + t.amount, 0)
                                 .toFixed(2)}
@@ -169,7 +176,7 @@ const Report = () => {
                         <h5 className="card-title">Total GST</h5>
                         <p className="card-value">
                             ₹{" "}
-                            {transactions
+                                {filteredData
                                 .filter((t) => t.GSTPercentage > 0)
                                 .reduce((sum, t) => sum + t.GSTAmount, 0)
                                 .toFixed(2)}
@@ -192,6 +199,20 @@ const Report = () => {
                                 onChange={(e) => setSearchQuery(e.target.value)}
                                 style={{ borderRadius: "4px" }}
                             />
+                        </div>
+                        <div className="col-md-3 mb-3">
+                            <label className="form-label" htmlFor="report-period">Date range</label>
+                            <select
+                                id="report-period"
+                                className="form-select"
+                                value={period}
+                                onChange={(event) => setPeriod(event.target.value)}
+                            >
+                                <option value="all">All time</option>
+                                <option value="today">Today</option>
+                                <option value="week">This week</option>
+                                <option value="month">This month</option>
+                            </select>
                         </div>
                     </div>
 
