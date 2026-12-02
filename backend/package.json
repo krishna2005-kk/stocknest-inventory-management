@@ -10,7 +10,7 @@
     "create-admin": "node scripts/create-admin.js"
   },
   "keywords": [],
-  "author": "Hardik",
+  "author": "Krishna",
   "license": "ISC",
   "dependencies": {
     "bcrypt": "^6.0.0",
@@ -28,7 +28,7 @@
     "mongoose": "^8.18.3",
     "multer": "^1.4.5-lts.1",
     "node": "^22.5.1",
-    "nodemailer": "^6.10.0",
+    "nodemailer": "^10.6.2",
     "nodemon": "^3.1.4",
     "puppeteer": "^24.3.0",
     "razorpay": "^2.9.6"
