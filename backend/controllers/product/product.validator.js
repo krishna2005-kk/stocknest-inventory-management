@@ -24,5 +24,3 @@ module.exports = {
     updateProduct: validate({ body: Joi.object(productFields), params: idParams }),
     deleteProduct: validate({ params: idParams }),
 };
-
-[executed on device: krishna-kalsariya (63176347-14fb-47a3-8de6-c6d5fbb09dec)]
