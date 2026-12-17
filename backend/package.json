@@ -1,16 +1,21 @@
 {
   "name": "inventory-management-system",
   "version": "1.0.0",
-  "description": "",
+  "description": "StockNest Inventory Management API",
   "main": "app.js",
   "scripts": {
     "dev": "nodemon app.js",
-    "start": "nodemon app.js",
+    "start": "node app.js",
     "test": "node --test",
-    "create-admin": "node scripts/create-admin.js"
+    "test:api": "node scripts/api-smoke-test.js",
+    "create-admin": "node scripts/create-admin.js",
+    "seed:demo": "node scripts/seed-demo-data.js"
   },
-  "keywords": [],
-  "author": "Hardik",
+  "keywords": [
+    "inventory",
+    "stocknest"
+  ],
+  "author": "Krishna Kalsariya",
   "license": "ISC",
   "dependencies": {
     "bcrypt": "^6.0.0",
@@ -28,7 +33,7 @@
     "mongoose": "^8.18.3",
     "multer": "^1.4.5-lts.1",
     "node": "^22.5.1",
-    "nodemailer": "^6.10.0",
+    "nodemailer": "^10.6.2",
     "nodemon": "^3.1.4",
     "puppeteer": "^24.3.0",
     "razorpay": "^2.9.6"

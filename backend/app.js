@@ -7,6 +7,10 @@ const path = require('path');
 const app = express();
 const port = process.env.PORT || 5000;
 
+app.get('/health', (req, res) => {
+  res.status(200).json({ status: 'ok' });
+});
+
 const origins = new Set([
   ...(process.env.ALLOWED_ORIGINS || '').split(',').map((value) => value.trim()).filter(Boolean),
   ...(process.env.FRONTEND_URL ? [process.env.FRONTEND_URL.trim()] : []),

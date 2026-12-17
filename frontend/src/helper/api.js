@@ -1,10 +1,8 @@
 import axios from "axios";
-import { base_URL } from "./url";
+import { api_url } from "./url";
 
 const createBaseUrl = axios.create({
-  baseURL: `${base_URL}/api/v1`,
+  baseURL: api_url,
 });
 
-export const get = (url, config) => {
-  return createBaseUrl.get(url, config);
-};
+export const get = (url, config) => createBaseUrl.get(url, config);
